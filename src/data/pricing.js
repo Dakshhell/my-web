@@ -1,0 +1,108 @@
+export const PRICING_PLANS = [
+  {
+    id: 'simple',
+    code: 'PLAN 01',
+    name: 'Simple Website',
+    price: '₹12,000',
+    badge: 'Most Popular',
+    features: [
+      'Clean minimalist design',
+      'Professional business layout',
+      'Mobile responsive design',
+      'Essential website sections',
+      'Contact integration',
+      'Basic animations',
+      'WhatsApp integration',
+    ],
+    cta: 'Get Started',
+    highlight: false,
+  },
+  {
+    id: 'modern',
+    code: 'PLAN 02',
+    name: 'Modern Website',
+    price: '₹15,000',
+    badge: '',
+    features: [
+      'Modern premium UI',
+      'Professional typography',
+      'Advanced animations',
+      'Responsive layouts',
+      'Modern transitions',
+      'Professional business presentation',
+      'WhatsApp integration',
+    ],
+    cta: 'Get Started',
+    highlight: false,
+  },
+  {
+    id: 'premium',
+    code: 'PLAN 03',
+    name: 'Premium Aesthetic Website',
+    price: '₹20,000',
+    badge: 'Premium',
+    features: [
+      'Luxury website design',
+      'Premium visual elements',
+      'Advanced animations',
+      'Glassmorphism effects',
+      'Premium interactions',
+      'Custom layouts',
+      'Responsive optimization',
+      'Professional brand presentation',
+    ],
+    cta: 'Get Started',
+    highlight: false,
+  },
+  {
+    id: 'threed',
+    code: 'PLAN 04',
+    name: '3D Premium Website',
+    price: 'Under ₹25,000',
+    badge: '3D',
+    features: [
+      'Premium 3D visual experience',
+      'Interactive 3D elements',
+      'Advanced animations',
+      'Mouse-responsive effects',
+      'Futuristic design',
+      'Premium glassmorphism',
+      'Smooth transitions',
+      'Custom visual experience',
+    ],
+    cta: 'Get Started',
+    highlight: true,
+  },
+]
+
+export const ECOMMERCE = {
+  name: 'E-commerce Website Development',
+  price: 'Under ₹10,000',
+  note: 'Final price depends on the number of products, features and required integrations.',
+  features: [
+    'Professional online store',
+    'Product categories',
+    'Product images and descriptions',
+    'Shopping cart functionality',
+    'WhatsApp order integration',
+    'Mobile responsive design',
+    'Contact and inquiry section',
+  ],
+}
+
+export const DOMAIN = {
+  heading: 'MAKE IT YOUR OWN.',
+  description:
+    'Want your own domain name, custom brand name or additional features? We can help you build a completely personalized digital identity.',
+  clarification:
+    'The listed website package prices cover the specified development packages. Domain, hosting, third-party subscriptions and additional services must be quoted separately wherever applicable.',
+  items: [
+    { label: 'Custom domain registration', detail: 'Additional charges.' },
+    { label: 'Custom domain renewal', detail: 'According to provider pricing.' },
+    { label: 'Custom business email', detail: 'Additional charges.' },
+    { label: 'Premium hosting', detail: 'Additional charges where applicable.' },
+    { label: 'Advanced integrations', detail: 'Quoted separately.' },
+    { label: 'Additional features', detail: 'According to project requirements.' },
+  ],
+  warning: 'Never claim that a domain or hosting is permanently free.',
+}
