@@ -90,40 +90,60 @@ export default function Nav() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-[50] bg-black/95 backdrop-blur-xl overflow-y-auto md:hidden"
+          className="fixed inset-0 z-[50] bg-black/95 backdrop-blur-xl overflow-y-auto overscroll-contain md:hidden"
+          onClick={() => setOpen(false)}
         >
-          <div className="relative min-h-[100dvh] flex flex-col items-center justify-center gap-6 px-6 py-24">
-            <div className="absolute top-4 left-4">
-              <Logo />
-            </div>
+          <div
+            className="sticky top-0 z-20 flex items-center justify-between px-4 pb-2 bg-black/80 backdrop-blur-xl border-b border-white/5"
+            style={{
+              paddingTop: 'max(0.75rem, env(safe-area-inset-top))',
+              paddingLeft: 'max(1rem, env(safe-area-inset-left))',
+              paddingRight: 'max(1rem, env(safe-area-inset-right))',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Logo />
             <button
+              type="button"
               onClick={() => setOpen(false)}
-              className="absolute top-4 right-4 inline-flex items-center justify-center w-11 h-11 rounded-full text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full text-gray-300 hover:text-white hover:bg-white/10 active:bg-white/15 transition-colors"
               aria-label="Close menu"
             >
               <XIcon size={22} />
             </button>
-            <div className="flex flex-col gap-4 text-center">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="py-1.5 text-2xl font-display font-bold text-white hover:text-gold transition-colors"
-                  onClick={() => setOpen(false)}
-                >
-                  {link.name}
-                </a>
-              ))}
+          </div>
+
+          <div
+            className="flex min-h-[calc(100dvh-4.5rem)] w-full flex-col items-center justify-center gap-4 px-6 py-10 text-center"
+            style={{ paddingBottom: 'max(2.5rem, calc(env(safe-area-inset-bottom) + 1.5rem))' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {NAV_LINKS.map((link) => (
               <a
-                href="https://wa.me/919501341973"
-                className="mt-6 btn-gold"
-                target="_blank"
-                rel="noopener noreferrer"
+                key={link.name}
+                href={link.href}
+                className="py-1.5 text-2xl font-display font-bold text-white hover:text-gold transition-colors"
                 onClick={() => setOpen(false)}
               >
-                Start Your Project
+                {link.name}
               </a>
-            </div>
+            ))}
+            <a
+              href="https://wa.me/919501341973"
+              className="mt-4 btn-gold"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+            >
+              Start Your Project
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="mt-1 inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-gray-400 hover:text-white transition-colors"
+            >
+              <XIcon size={16} /> Close menu
+            </button>
           </div>
         </div>
       )}
