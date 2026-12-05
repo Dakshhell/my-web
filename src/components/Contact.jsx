@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Mail, Phone, Camera, MessageCircle, Send } from 'lucide-react'
 import { CONTACT } from '../data/contact'
 
@@ -14,7 +13,7 @@ export default function Contact() {
             <h2 className="font-display text-3xl md:text-5xl font-bold mb-6 tracking-tight">
               LET'S BUILD SOMETHING GREAT.
             </h2>
-            <p className="text-gray-400 text-lg leading-relaxed mb-8 max-w-lg">
+            <p className="text-gray-400 text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
               {CONTACT.description}
             </p>
             <div className="space-y-5">
@@ -28,20 +27,20 @@ export default function Contact() {
                   href={item.href}
                   target={item.label === 'Email' ? undefined : '_blank'}
                   rel={item.label === 'Email' ? undefined : 'noopener noreferrer'}
-                  className="flex items-center gap-4 glass glass-hover rounded-xl p-4 group"
+                  className="flex items-center gap-4 glass glass-hover rounded-xl p-4 group min-w-0"
                 >
-                  <div className="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-black transition">
+                  <div className="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center text-gold shrink-0 group-hover:bg-gold group-hover:text-black transition">
                     <item.icon size={18} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">{item.label}</p>
-                    <p className="text-sm font-medium text-gray-200">{item.value}</p>
+                    <p className="text-sm font-medium text-gray-200 break-words">{item.value}</p>
                   </div>
                 </a>
               ))}
             </div>
           </div>
-          <div className="glass glass-hover rounded-2xl p-8 md:p-12 max-w-md w-full">
+          <div className="glass glass-hover rounded-2xl p-6 sm:p-8 md:p-12 max-w-md w-full">
             <h3 className="font-semibold mb-6 text-lg">Start a conversation</h3>
             <div className="space-y-4">
               <button

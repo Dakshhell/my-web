@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu, X as XIcon } from 'lucide-react'
 import Logo from './Logo'
 import { NAV_LINKS } from '../data/nav'
@@ -14,6 +14,30 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Lock the page behind the mobile menu and allow Escape to close it.
+  useEffect(() => {
+    if (!open) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = previous
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  // Never leave the overlay open when the viewport grows to desktop.
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 768) setOpen(false)
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
   return (
     <>
       <nav
@@ -24,7 +48,7 @@ export default function Nav() {
         }`}
       >
         <div className="container flex items-center justify-between h-20">
-          <a href="#home" aria-label="BEASTX home">
+          <a href="#home" aria-label="BEASTX home" className="inline-flex py-2 -my-2">
             <Logo />
           </a>
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
@@ -38,10 +62,10 @@ export default function Nav() {
               </a>
             ))}
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <a
               href="https://wa.me/919501341973"
-              className="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-white text-black text-xs font-semibold rounded-full transition-colors hover:bg-gold"
+              className="hidden sm:flex items-center gap-2 px-5 min-h-11 bg-white text-black text-xs font-semibold rounded-full transition-colors hover:bg-gold"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -49,42 +73,57 @@ export default function Nav() {
             </a>
             <button
               onClick={() => setOpen(true)}
-              className="md:hidden text-gray-300 hover:text-white"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-gray-300 hover:text-white hover:bg-white/5 transition-colors"
               aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
             >
-              <Menu size={20} />
+              <Menu size={22} />
             </button>
           </div>
         </div>
       </nav>
 
       {open && (
-        <div className="fixed inset-0 z-[50] bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-6">
-          <div className="absolute top-6 right-6">
-            <button onClick={() => setOpen(false)} className="text-gray-400 hover:text-white" aria-label="Close menu">
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="fixed inset-0 z-[50] bg-black/95 backdrop-blur-xl overflow-y-auto md:hidden"
+        >
+          <div className="relative min-h-[100dvh] flex flex-col items-center justify-center gap-6 px-6 py-24">
+            <div className="absolute top-4 left-4">
+              <Logo />
+            </div>
+            <button
+              onClick={() => setOpen(false)}
+              className="absolute top-4 right-4 inline-flex items-center justify-center w-11 h-11 rounded-full text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
+              aria-label="Close menu"
+            >
               <XIcon size={22} />
             </button>
-          </div>
-          <div className="flex flex-col gap-5 text-center">
-            {NAV_LINKS.map((link) => (
+            <div className="flex flex-col gap-4 text-center">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  className="py-1.5 text-2xl font-display font-bold text-white hover:text-gold transition-colors"
+                  onClick={() => setOpen(false)}
+                >
+                  {link.name}
+                </a>
+              ))}
               <a
-                key={link.name}
-                href={link.href}
-                className="text-2xl font-display font-bold text-white hover:text-gold transition-colors"
+                href="https://wa.me/919501341973"
+                className="mt-6 btn-gold"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
               >
-                {link.name}
+                Start Your Project
               </a>
-            ))}
-            <a
-              href="https://wa.me/919501341973"
-              className="mt-8 btn-gold"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setOpen(false)}
-            >
-              Start Your Project
-            </a>
+            </div>
           </div>
         </div>
       )}

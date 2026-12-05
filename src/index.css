@@ -20,7 +20,10 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
   overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 body {
   background: #050505;
@@ -28,8 +31,12 @@ body {
   overflow-x: hidden;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
 }
 * { outline: none; }
+:focus-visible { outline: 2px solid #d4af37; outline-offset: 2px; }
+button, a { touch-action: manipulation; }
+img, svg, video, canvas { max-width: 100%; }
 ::selection { background: #d4af37; color: #050505; }
 h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
 
@@ -53,17 +60,46 @@ h1, h2, h3, h4, .font-display { font-family: var(--font-display); letter-spacing
   background-clip: text;
 }
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-black font-semibold rounded-full transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(212,175,55,0.35)];
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 min-h-11 max-w-full text-center bg-white text-black font-semibold rounded-full transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(212,175,55,0.35)];
 }
 .btn-gold {
-  @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-gold/50 bg-gold/10 text-gold font-semibold rounded-full transition-all duration-300 hover:bg-gold hover:text-black hover:shadow-[0_0_35px_rgba(212,175,55,0.45)];
+  @apply inline-flex items-center justify-center gap-2 px-6 py-3 min-h-11 max-w-full text-center border border-gold/50 bg-gold/10 text-gold font-semibold rounded-full transition-all duration-300 hover:bg-gold hover:text-black hover:shadow-[0_0_35px_rgba(212,175,55,0.45)];
 }
 .section {
-  @apply py-20 lg:py-32 relative overflow-hidden;
+  @apply py-16 sm:py-20 lg:py-32 relative overflow-hidden;
 }
 .container {
   @apply max-w-7xl mx-auto px-4 lg:px-8 relative z-10;
 }
 .section-label {
   @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 text-gold text-xs font-semibold border border-gold/20 tracking-wider uppercase;
+}
+
+/* Custom cursor only on devices with a real pointer */
+.cursor-ring { display: none; }
+@media (pointer: fine) and (min-width: 768px) {
+  .cursor-ring { display: block; }
+}
+
+/* Keep content clear of notches in landscape on iOS */
+@supports (padding: max(0px)) {
+  .container {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: max(2rem, env(safe-area-inset-left));
+      padding-right: max(2rem, env(safe-area-inset-right));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

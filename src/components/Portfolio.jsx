@@ -15,7 +15,7 @@ export default function Portfolio() {
             Real websites crafted with precision, performance and creativity.
           </p>
         </div>
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {PORTFOLIO.map((p) => (
             <motion.a
               key={p.id}
@@ -23,9 +23,9 @@ export default function Portfolio() {
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ y: -6 }}
-              className="glass glass-hover rounded-2xl overflow-hidden group cursor-pointer flex flex-col"
+              className="glass glass-hover rounded-2xl overflow-hidden group cursor-pointer flex flex-col min-w-0"
             >
-              <div className="relative h-48 md:h-56 overflow-hidden bg-gradient-to-br from-charcoal to-black">
+              <div className="relative h-44 sm:h-48 md:h-56 overflow-hidden bg-gradient-to-br from-charcoal to-black">
                 <img
                   src={p.image}
                   alt={`${p.title} website preview`}
@@ -36,11 +36,11 @@ export default function Portfolio() {
                   }}
                 />
                 <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition" />
-                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur text-[10px] font-semibold text-gold border border-gold/20 uppercase tracking-wider">
+                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur text-[11px] font-semibold text-gold border border-gold/20 uppercase tracking-wider">
                   Live Site
                 </span>
               </div>
-              <div className="p-5 flex flex-col flex-1">
+              <div className="p-5 flex flex-col flex-1 min-w-0">
                 <span className="text-xs text-gold font-semibold uppercase tracking-wider">{p.category}</span>
                 <h3 className="font-semibold mt-1 text-sm md:text-base">{p.title}</h3>
                 <p className="text-xs text-gray-500 mt-2 leading-relaxed flex-1">{p.description}</p>

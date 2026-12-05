@@ -22,7 +22,7 @@ export default function Process() {
                   whileHover={{ y: -6 }}
                   className="text-center"
                 >
-                  <div className="w-10 h-10 rounded-full bg-gold text-black flex items-center justify-center text-sm font-bold mb-4 relative z-10 shadow-[0_0_20px_rgba(212,175,55,0.5)]">
+                  <div className="w-10 h-10 rounded-full bg-gold text-black flex items-center justify-center text-sm font-bold mb-4 relative z-10 mx-auto shadow-[0_0_20px_rgba(212,175,55,0.5)]">
                     {step.step}
                   </div>
                   <h4 className="font-semibold text-sm mb-1 uppercase tracking-wider">{step.title}</h4>

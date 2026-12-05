@@ -15,7 +15,7 @@ export default function Domain() {
           </h2>
           <p className="text-gray-400 mt-4 max-w-xl mx-auto">{DOMAIN.description}</p>
         </div>
-        <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-14">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto mb-14">
           {DOMAIN.items.map((item, i) => {
             const Icon = ICONS[Object.keys(ICONS)[i % 3]]
             return (
@@ -26,7 +26,7 @@ export default function Domain() {
                 <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-white flex-shrink-0">
                   <Icon size={18} />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-medium text-gray-200">{item.label}</p>
                   <p className="text-xs text-gray-500">{item.detail}</p>
                 </div>

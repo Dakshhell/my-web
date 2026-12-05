@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { Crown, Sparkles, Box } from 'lucide-react'
 import { PRICING_PLANS } from '../data/pricing'
 import { WHATSAPP_MESSAGE_TEMPLATE } from '../data/contact'
 
@@ -23,7 +22,7 @@ export default function Pricing() {
             Choose the package that fits your vision. Every plan is built mobile-first with clean code.
           </p>
         </div>
-        <div className="grid md:grid-cols-4 gap-6 max-w-7xl mx-auto">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
           {PRICING_PLANS.map((plan) => (
             <motion.div
               key={plan.id}
@@ -47,7 +46,7 @@ export default function Pricing() {
               </div>
               <h3 className="text-xl font-semibold mb-2">{plan.name}</h3>
               <div className="mb-6 min-h-[64px] flex items-center">
-                <span className="text-3xl font-display font-bold text-white leading-tight">{plan.price}</span>
+                <span className="text-2xl sm:text-3xl font-display font-bold text-white leading-tight break-words">{plan.price}</span>
               </div>
               <ul className="space-y-2 mb-8 flex-1">
                 {plan.features.map((f, i) => (
@@ -64,10 +63,12 @@ export default function Pricing() {
               >
                 {plan.cta}
               </a>
-              {plan.badge && (
+              {plan.badge ? (
                 <div className="mt-4 text-xs text-gold font-semibold bg-gold/10 px-3 py-1 rounded inline-block">
                   {plan.badge}
                 </div>
+              ) : (
+                <div className="mt-4 h-6" aria-hidden="true" />
               )}
             </motion.div>
           ))}

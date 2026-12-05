@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion'
 import HeroBackground3D from './components/HeroBackground3D'
 import Nav from './components/Nav'
 import Cursor from './components/Cursor'
@@ -14,7 +15,7 @@ import Footer from './components/Footer'
 
 export default function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <HeroBackground3D />
       <Cursor />
       <Nav />
@@ -30,6 +31,6 @@ export default function App() {
         <Contact />
         <Footer />
       </main>
-    </>
+    </MotionConfig>
   )
 }

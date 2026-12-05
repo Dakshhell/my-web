@@ -49,7 +49,7 @@ export default function Cursor() {
     <div
       ref={ringRef}
       aria-hidden="true"
-      className="hidden md:block fixed top-0 left-0 w-9 h-9 rounded-full border border-gold/60 pointer-events-none z-[60]"
+      className="cursor-ring fixed top-0 left-0 w-9 h-9 rounded-full border border-gold/60 pointer-events-none z-[60]"
       style={{ willChange: 'transform', transition: 'width 0.2s, height 0.2s, background 0.2s' }}
     />
   )
