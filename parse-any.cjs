@@ -1,0 +1,10 @@
+const fs = require('fs');
+const file = process.argv[2];
+const h = fs.readFileSync(file, 'utf8');
+const start = h.indexOf('<script id="__NEXT_DATA__"');
+const end = h.indexOf('</script>', start);
+const json = h.slice(h.indexOf('>', start) + 1, end);
+const j = JSON.parse(json);
+const out = file.replace(/\.html$/, '.json');
+fs.writeFileSync(out, JSON.stringify(j, null, 2));
+console.log('wrote', out, Object.keys(j.props.pageProps));
