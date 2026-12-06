@@ -3,7 +3,7 @@ export const SERVICES = [
     id: 'web-development',
     name: 'Professional Website Development',
     icon: 'Code2',
-    description: 'Clean, conversion-focused business websites built with modern technologies and mobile-first responsive design.',
+    description: 'Clean, conversion-focused business websites built with modern technologies and mobile-first responsive design for businesses in Mukerian, Punjab and across India.',
   },
   {
     id: 'ecommerce',

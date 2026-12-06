@@ -8,7 +8,7 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-2">
             <Logo className="mb-4" />
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
-              Premium digital solutions agency building powerful online presences for modern brands.
+              Premium digital solutions agency based in Mukerian, Punjab, building powerful online presences for modern brands across India.
             </p>
           </div>
           <div>
@@ -40,14 +40,14 @@ export default function Footer() {
         </div>
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-3 md:gap-4 text-xs text-gray-600 text-center md:text-left">
           <div className="flex items-center justify-center gap-2">
-            <span className="text-gold text-xs font-bold">BEASTX</span>
+            <span className="text-gold text-xs font-bold">BEASTX DIGITALS</span>
             <span className="opacity-60">— Powered by SherX</span>
           </div>
           <div className="flex items-center justify-center gap-2 opacity-60">
             <span>Founded &amp; Developed by Beast Brothers.</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 opacity-60">
-            <span>Copyright © 2026 BEASTX.</span>
+            <span>Copyright © 2026 BeastX Digitals.</span>
             <span>All Rights Reserved.</span>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { MessageCircle } from 'lucide-react'
 import { PRICING_PLANS } from '../data/pricing'
 import { WHATSAPP_MESSAGE_TEMPLATE } from '../data/contact'
 
@@ -13,7 +14,13 @@ export default function Pricing() {
   return (
     <section id="pricing" className="section">
       <div className="container">
-        <div className="text-center mb-16">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
+        >
           <span className="section-label">WEBSITE DEVELOPMENT PRICING</span>
           <h2 className="font-display text-3xl md:text-5xl font-bold mt-4 tracking-tight">
             Simple. Transparent. Premium.
@@ -21,14 +28,17 @@ export default function Pricing() {
           <p className="text-gray-400 mt-4 max-w-xl mx-auto">
             Choose the package that fits your vision. Every plan is built mobile-first with clean code.
           </p>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          {PRICING_PLANS.map((plan) => (
+        </motion.div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">
+          {PRICING_PLANS.map((plan, index) => (
             <motion.div
               key={plan.id}
-              layout
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: Math.min(index * 0.06, 0.3), ease: [0.23, 1, 0.32, 1] }}
               whileHover={{ y: -8 }}
-              className={`glass glass-hover rounded-2xl p-6 md:p-8 flex flex-col h-full ${
+              className={`glass glass-hover rounded-2xl p-6 xl:p-5 flex flex-col h-full min-w-0 ${
                 plan.highlight
                   ? 'border-gold/40 bg-gold/5 relative shadow-[0_0_40px_rgba(212,175,55,0.12)]'
                   : ''
@@ -44,7 +54,7 @@ export default function Pricing() {
                   {plan.code}
                 </span>
               </div>
-              <h3 className="text-xl font-semibold mb-2">{plan.name}</h3>
+              <h3 className="text-lg xl:text-xl font-semibold mb-2 leading-snug">{plan.name}</h3>
               <div className="mb-6 min-h-[64px] flex items-center">
                 <span className="text-2xl sm:text-3xl font-display font-bold text-white leading-tight break-words">{plan.price}</span>
               </div>
@@ -59,8 +69,10 @@ export default function Pricing() {
                 href={getWhatsAppLink(plan)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary w-full"
+                aria-label={`Enquire about ${plan.name} on WhatsApp`}
+                className="btn-primary w-full text-sm"
               >
+                <MessageCircle size={16} />
                 {plan.cta}
               </a>
               {plan.badge ? (

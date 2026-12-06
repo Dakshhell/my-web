@@ -11,7 +11,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          BEASTX DIGITAL AGENCY
+          BEASTX DIGITALS · MUKERIAN, PUNJAB
         </motion.div>
         <motion.h1
           className="font-display text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight leading-tight mb-6 max-w-full"
@@ -28,7 +28,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          From stunning business websites to premium digital experiences, we help brands build a powerful online presence.
+          From premium business websites to e-commerce stores and 3D experiences, we help brands in Mukerian, Punjab and across India build a powerful online presence.
         </motion.p>
         <motion.div
           className="flex flex-col sm:flex-row gap-4 justify-center items-center w-full sm:w-auto"

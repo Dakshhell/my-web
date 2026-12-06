@@ -1,8 +1,8 @@
 export const PRICING_PLANS = [
   {
-    id: 'simple',
+    id: 'essential',
     code: 'PLAN 01',
-    name: 'Simple Website',
+    name: 'Essential Website',
     price: '₹12,000',
     badge: 'Most Popular',
     features: [
@@ -14,7 +14,7 @@ export const PRICING_PLANS = [
       'Basic animations',
       'WhatsApp integration',
     ],
-    cta: 'Get Started',
+    cta: 'Enquire on WhatsApp',
     highlight: false,
   },
   {
@@ -32,7 +32,7 @@ export const PRICING_PLANS = [
       'Professional business presentation',
       'WhatsApp integration',
     ],
-    cta: 'Get Started',
+    cta: 'Enquire on WhatsApp',
     highlight: false,
   },
   {
@@ -51,7 +51,7 @@ export const PRICING_PLANS = [
       'Responsive optimization',
       'Professional brand presentation',
     ],
-    cta: 'Get Started',
+    cta: 'Enquire on WhatsApp',
     highlight: false,
   },
   {
@@ -70,14 +70,32 @@ export const PRICING_PLANS = [
       'Smooth transitions',
       'Custom visual experience',
     ],
-    cta: 'Get Started',
+    cta: 'Enquire on WhatsApp',
     highlight: true,
+  },
+  {
+    id: 'ecommerce',
+    code: 'PLAN 05',
+    name: 'E-commerce Website',
+    price: '₹20,000',
+    badge: 'Best Value',
+    features: [
+      'Professional online store',
+      'Product categories and listings',
+      'Product images and descriptions',
+      'Shopping cart functionality',
+      'WhatsApp order integration',
+      'Mobile-first responsive design',
+      'Contact and enquiry section',
+    ],
+    cta: 'Enquire on WhatsApp',
+    highlight: false,
   },
 ]
 
 export const ECOMMERCE = {
   name: 'E-commerce Website Development',
-  price: 'Under ₹10,000',
+  price: '₹20,000',
   note: 'Final price depends on the number of products, features and required integrations.',
   features: [
     'Professional online store',
@@ -95,13 +113,13 @@ export const DOMAIN = {
   description:
     'Want your own domain name, custom brand name or additional features? We can help you build a completely personalized digital identity.',
   clarification:
-    'The listed website package prices cover the specified development packages. Domain, hosting, third-party subscriptions and additional services must be quoted separately wherever applicable.',
+    'The listed website package prices cover the specified development packages. Domain, hosting, annual maintenance, third-party subscriptions and additional services must be quoted separately wherever applicable.',
   items: [
     { label: 'Custom domain registration', detail: 'Additional charges.' },
     { label: 'Custom domain renewal', detail: 'According to provider pricing.' },
     { label: 'Custom business email', detail: 'Additional charges.' },
     { label: 'Premium hosting', detail: 'Additional charges where applicable.' },
-    { label: 'Advanced integrations', detail: 'Quoted separately.' },
+    { label: 'Advanced integrations', quoted: true, detail: 'Quoted separately.' },
     { label: 'Additional features', detail: 'According to project requirements.' },
   ],
   warning: 'Never claim that a domain or hosting is permanently free.',
