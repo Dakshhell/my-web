@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://my-web-o9q8.vercel.app/sitemap.xml
+Sitemap: https://beastxdigital.netlify.app/sitemap.xml
