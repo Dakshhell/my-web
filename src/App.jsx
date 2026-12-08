@@ -51,7 +51,7 @@ export default function App() {
       window.history.replaceState(null, '', hash)
       window.setTimeout(() => {
         if (lenisRef.current) {
-          lenisRef.current.scrollTo(target, { offset: -76, duration: 1.2 })
+          lenisRef.current.scrollTo(target, { duration: 1.2 })
         } else {
           target.scrollIntoView({ behavior: 'smooth', block: 'start' })
         }
