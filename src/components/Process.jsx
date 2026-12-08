@@ -1,39 +1,27 @@
-import { motion } from 'framer-motion'
 import { PROCESS } from '../data/process'
 
 export default function Process() {
   return (
-    <section id="process" className="section">
-      <div className="container">
-        <div className="text-center mb-16">
-          <span className="section-label">OUR WORKING PROCESS</span>
-          <h2 className="font-display text-3xl md:text-5xl font-bold mt-4 tracking-tight">
-            From Idea to Launch
-          </h2>
-        </div>
-        <div className="relative max-w-4xl mx-auto">
-          <div className="absolute top-10 bottom-10 left-1/2 w-[1px] bg-gradient-to-b from-gold/30 via-gold/10 to-transparent hidden md:block" />
-          <div className="grid md:grid-cols-5 gap-4 items-end">
-            {PROCESS.map((step, i) => {
-              const last = i === PROCESS.length - 1
-              return (
-                <motion.div
-                  key={step.step}
-                  whileHover={{ y: -6 }}
-                  className="text-center"
-                >
-                  <div className="w-10 h-10 rounded-full bg-gold text-black flex items-center justify-center text-sm font-bold mb-4 relative z-10 mx-auto shadow-[0_0_20px_rgba(212,175,55,0.5)]">
-                    {step.step}
-                  </div>
-                  <h4 className="font-semibold text-sm mb-1 uppercase tracking-wider">{step.title}</h4>
-                  <p className="text-xs text-gray-500 leading-tight">{step.description}</p>
-                  {!last && (
-                    <div className="w-[1px] h-8 bg-gold/30 mx-auto mt-2 hidden md:block" />
-                  )}
-                </motion.div>
-              )
-            })}
+    <section id="process" className="bx-section bx-rule" aria-labelledby="process-heading">
+      <div className="bx-container">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Our working process</p>
+            <h2 id="process-heading" className="display-heading">
+              From idea to launch.
+            </h2>
           </div>
+          <p className="section-head__meta">05 steps · one clear path</p>
+        </div>
+
+        <div className="process-grid">
+          {PROCESS.map((step, index) => (
+            <div className="process-step reveal-up" key={step.step} style={{ '--reveal-delay': `${index * 60}ms` }}>
+              <span className="process-step__number">{step.step}</span>
+              <h3 className="process-step__title">{step.title}</h3>
+              <p className="process-step__text">{step.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

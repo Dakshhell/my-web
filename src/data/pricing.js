@@ -3,7 +3,7 @@ export const PRICING_PLANS = [
     id: 'essential',
     code: 'PLAN 01',
     name: 'Essential Website',
-    price: '₹12,000',
+    price: '₹14,999',
     badge: 'Most Popular',
     features: [
       'Clean minimalist design',
@@ -21,7 +21,7 @@ export const PRICING_PLANS = [
     id: 'modern',
     code: 'PLAN 02',
     name: 'Modern Website',
-    price: '₹15,000',
+    price: '₹19,999',
     badge: '',
     features: [
       'Modern premium UI',
@@ -39,7 +39,7 @@ export const PRICING_PLANS = [
     id: 'premium',
     code: 'PLAN 03',
     name: 'Premium Aesthetic Website',
-    price: '₹20,000',
+    price: '₹24,999',
     badge: 'Premium',
     features: [
       'Luxury website design',
@@ -58,7 +58,7 @@ export const PRICING_PLANS = [
     id: 'threed',
     code: 'PLAN 04',
     name: '3D Premium Website',
-    price: 'Under ₹25,000',
+    price: '₹34,999',
     badge: '3D',
     features: [
       'Premium 3D visual experience',
@@ -77,7 +77,7 @@ export const PRICING_PLANS = [
     id: 'ecommerce',
     code: 'PLAN 05',
     name: 'E-commerce Website',
-    price: '₹20,000',
+    price: '₹39,999',
     badge: 'Best Value',
     features: [
       'Professional online store',
@@ -95,7 +95,7 @@ export const PRICING_PLANS = [
 
 export const ECOMMERCE = {
   name: 'E-commerce Website Development',
-  price: '₹20,000',
+  price: '₹39,999',
   note: 'Final price depends on the number of products, features and required integrations.',
   features: [
     'Professional online store',

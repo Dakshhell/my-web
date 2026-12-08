@@ -1,52 +1,43 @@
-import { motion } from 'framer-motion'
-import { ShieldCheck, Zap, Smartphone, Users, Rocket, Sparkles, TrendingUp } from 'lucide-react'
-
 const POINTS = [
-  { icon: ShieldCheck, text: 'Modern and professional designs.' },
-  { icon: Smartphone, text: 'Mobile-first development.' },
-  { icon: Zap, text: 'Affordable pricing.' },
-  { icon: Rocket, text: 'Smooth user experience.' },
-  { icon: Users, text: 'Dedicated project support.' },
-  { icon: Sparkles, text: 'Creative digital solutions.' },
-  { icon: TrendingUp, text: 'Focus on business growth.' },
+  'Modern and professional designs.',
+  'Mobile-first development.',
+  'Affordable pricing.',
+  'Smooth user experience.',
+  'Dedicated project support.',
+  'Creative digital solutions.',
+  'Focus on business growth.',
 ]
 
 export default function WhyChoose() {
   return (
-    <section className="section">
-      <div className="container">
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
-        >
-          <span className="section-label">WHY CHOOSE US</span>
-          <h2 className="font-display text-3xl md:text-5xl font-bold mt-4 tracking-tight">
-            YOUR VISION. OUR DEVELOPMENT.
-          </h2>
-        </motion.div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {POINTS.map((p, i) => {
-            const Icon = p.icon
-            return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: Math.min(i * 0.05, 0.25), ease: [0.23, 1, 0.32, 1] }}
-                whileHover={{ scale: 1.02 }}
-                className="glass glass-hover rounded-2xl p-6 sm:p-8 text-center flex flex-col items-center gap-4"
-              >
-                <div className="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center text-gold">
-                  <Icon size={20} />
+    <section className="bx-section" aria-labelledby="why-heading">
+      <div className="bx-container">
+        <div className="story">
+          <div className="story__left">
+            <p className="eyebrow">Why BeastX</p>
+            <h2 id="why-heading" className="display-heading">
+              Your vision.
+              <br />
+              Our development.
+            </h2>
+            <p className="story__copy">
+              A premium digital solutions agency based in Mukerian, Punjab, building powerful online
+              presences for modern brands across India. Every project is designed and developed
+              in-house — no templates, no shortcuts.
+            </p>
+          </div>
+
+          <div className="story__right">
+            <p className="t-eyebrow">The standards we hold</p>
+            <div className="story__principles">
+              {POINTS.map((point, index) => (
+                <div className="principle reveal-up" key={point} style={{ '--reveal-delay': `${index * 45}ms` }}>
+                  <span className="principle__index">{String(index + 1).padStart(2, '0')}</span>
+                  <h3 className="principle__title">{point}</h3>
                 </div>
-                <p className="text-sm text-gray-400 leading-relaxed">{p.text}</p>
-              </motion.div>
-            )
-          })}
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
