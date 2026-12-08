@@ -57,10 +57,10 @@ export default function Hero({ ready = false }) {
         <div className="hero__portrait">
           <img
             className="hero__portrait-img"
-            src="/images/founder-hero.webp"
-            alt="Founder of BeastX Digitals"
-            width="1100"
-            height="2441"
+            src="/images/founder-avatar.webp"
+            alt="Founder avatar of BeastX Digitals"
+            width="900"
+            height="900"
             fetchPriority="high"
             decoding="async"
           />

@@ -648,11 +648,11 @@ html.lenis body { height: auto; }
 }
 .hero__portrait {
   position: absolute;
-  bottom: 0;
+  bottom: clamp(1.5rem, 7vh, 4.25rem);
   left: 50%;
   z-index: 2;
-  height: 100%;
-  width: auto;
+  height: auto;
+  width: clamp(13.5rem, 33vw, 25.5rem);
   transform: translateX(-50%);
   pointer-events: none;
   display: flex;
@@ -660,11 +660,11 @@ html.lenis body { height: auto; }
   justify-content: center;
 }
 @media (min-width: 1024px) {
-  .hero__portrait { height: 125%; }
+  .hero__portrait { height: auto; }
 }
 .hero__portrait-img {
-  height: 100%;
-  width: auto;
+  height: auto;
+  width: 100%;
   max-width: none;
   object-fit: contain;
   object-position: center bottom;
@@ -672,8 +672,8 @@ html.lenis body { height: auto; }
 }
 .hero__caption {
   position: absolute;
-  right: -1.75rem;
-  bottom: 22%;
+  right: -3rem;
+  bottom: 12%;
   writing-mode: vertical-rl;
   font-size: 0.5625rem;
   font-weight: 500;
@@ -683,6 +683,7 @@ html.lenis body { height: auto; }
   white-space: nowrap;
 }
 @media (max-width: 639px) {
+  .hero__portrait { bottom: 5.5rem; width: 15rem; }
   .hero__caption { display: none; }
 }
 .hero__base {
